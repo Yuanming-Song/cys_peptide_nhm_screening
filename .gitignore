@@ -1,0 +1,7 @@
+logs/
+models/
+out/
+*.err
+*.out
+*.log
+.DS_Store

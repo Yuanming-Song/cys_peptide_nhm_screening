@@ -4,6 +4,19 @@ This directory is a clean standalone subset of the NHM work currently staged und
 
 Despite the old `NHM_DL` name, this package is focused on NHM screening itself, not the downstream deep-learning training code.
 
+## Analysis Scope
+
+This package contains sequence-by-sequence Network Hamiltonian Model (NHM) screening for peptide assembly networks derived from the same coarse-grained peptide simulation project.
+
+Here, `monomer` and `dimer` refer to assembly state:
+
+- `monomer`: networks derived from monomer assemblies
+- `dimer`: networks derived from disulfide-stabilized dimer assemblies
+
+The screening is intended to fit standardized NHM / ERGM parameterizations across many single-Cys peptide sequences and collect compact parameter tables for downstream comparison or later predictive modeling.
+
+The current package keeps the compact combined outputs for those screening runs, rather than the full per-sequence raw job tree.
+
 ## What This Contains
 
 - `scripts/sequence_nhm_analysis.R`
@@ -22,9 +35,9 @@ Despite the old `NHM_DL` name, this package is focused on NHM screening itself, 
 ## Included Results
 
 - `data/nhm_monomer_data.csv`
-  Combined NHM parameter table for monomer-state screening.
+  Combined NHM parameter table for monomer-state screening across the analyzed peptide set.
 - `data/nhm_dimer_data.csv`
-  Combined NHM parameter table for dimer-state screening.
+  Combined NHM parameter table for disulfide-stabilized dimer-state screening across the analyzed peptide set.
 - `results/nhm_analysis.db`
   Main SQLite database for NHM analysis outputs.
 - `results/nhm_raw_data.db`
@@ -46,7 +59,7 @@ The combined `data/` tables and `results/` databases/text files are the compact 
 This package captures the NHM screening layer for peptide assembly networks:
 
 - sequence-by-sequence NHM fitting
-- monomer vs dimer screening outputs
+- monomer vs disulfide-stabilized dimer screening outputs
 - compact combined result tables
 - core analysis databases
 
